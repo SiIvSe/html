@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Работник 1</title>
+  <style>
+    body {
+      background-color: #0f1419;
+      color: #f0f0f0;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+            text-align: center;
+    }
+    h3 {
+            text-align: center;
+            color: #1c232b;
+            /* Для центрирования текста по вертикали */
+            line-height: 100%; /* или указать конкретную высоту */
+    }
+
+        .back{
+            position: fixed;
+            top: 1%;
+            left: 1%;
+            background-color: #ff8a4c;
+            width: 3%;
+            height: 3%; 
+            border-radius: 100%;
+        }
+    .container {
+      display: flex;
+      margin: 10% 10% 0; /* отступ сверху 10%, боковые — по 10% */
+      gap: 2%; /* отступ между блоками */
+      height: 2%; /* можно изменить по необходимости */
+    }
+
+    .left-column {
+      width: 40%; /* или фиксированная ширина */
+      background-color: #1c232b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .right-columns {
+      display: flex;
+      flex-direction: column;
+      flex: 1; /* занимает оставшееся пространство */
+      gap: 10px;
+    }
+
+    .header-box,
+    .description-box {
+      flex: 1;
+      background-color: #1c232b;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .left-column img {
+            width: 100%;
+            height: auto;
+            margin-top: 10%;
+    }
+
+  </style>
+</head>
+<body>
+  <h1>Работник 1</h1>
+  <div class="back" onclick="window.location.href='html.html'"><h3><<<</h3></div>
+  <div class="container">
+    <div class="left-column">
+      <img src="r1.jpg">
+    </div>
+    <div class="right-columns">
+      <div class="header-box">
+        <h2>Елена Петрова</h2>
+      </div>
+      <div class="description-box">
+        <p> 
+			<b>Краткое резюме программиста</b><br>
+			<b>Имя:</b> Елена Петрова<br>
+
+			<b>Возраст:</b> 28 лет<br>
+
+			<b>Должность:</b> Junior/Middle Python-разработчик<br>
+
+			<b>Город:</b> Санкт-Петербург<br>  <br>
+			<b>Образование:</b> Бакалавр компьютерных наук, СПбГУ, 2018 г.<br><br>
+
+		    <b>Опыт работы:</b><br>
+		    - <b>Стаж работы:</b> 3 года<br>
+		    - <b>Последнее место работы:</b> ООО "ТехноСофт", позиция Python-разработчик<br>
+		    - <b>Основные проекты:</b> Разработка веб-приложений на Django, интеграция с внешними API, автоматизация бизнес-процессов, поддержка и развитие существующих приложений.<br><br>
+
+		    <b>Навыки:</b><br>
+		    - Языки программирования: Python, SQL, JavaScript<br>
+		    - Фреймворки: Django, Flask, FastAPI<br>
+		    - Базы данных: PostgreSQL, MySQL, MongoDB<br>
+		    - Инструменты: Git, Docker, Jenkins, PostgreSQL<br>
+		    - Операционные системы: Linux, Windows<br><br>
+
+		    <b> Образование и курсы: </b> <br>
+		    - Курсы по разработке на Python (SkillFactory)<br>
+		    - Сертификаты: Python Developer, AWS Certified Developer – Associate<br><br>
+
+		    <b>Личностные качества:</b><br>
+		    - Ответственность, коммуникабельность, умение работать в команде<br>
+		    - Стремление к постоянному обучению и развитию<br>
+		    - Умеет решать сложные задачи, ориентирована на результат<br><br>
+
+		    <b>Зарплатное ожидание:</b> 120 000 – 150 000 руб.<br>  
+		    <b>Готовность к переезду:</b> Нет<br>  
+		    <b>Удалённая работа:</b> Да<br> <br> 
+
+		    <b> Контактная информация: </b>  <br>
+		    Email: elena.petrova@example.com<br>  
+		    Телефон: +7 (999) 123-45-67<br><br>
+        </p>
+      </div>
+    </div>
+</div>
+</body>
+</html>

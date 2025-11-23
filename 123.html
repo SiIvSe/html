@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>прогресс</title>
+    <style>
+        body {
+            background-color: #0f1419;
+            color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+        }
+        h2 {
+            text-align: center;
+            size: 15%;
+            color: red;
+        }
+        h3 {
+            text-align: center;
+            color: #1c232b;
+            /* Для центрирования текста по вертикали */
+            line-height: 100%; /* или указать конкретную высоту */
+        }
+
+        .back{
+            position: fixed;
+            top: 1%;
+            left: 1%;
+            background-color: #ff8a4c;
+            width: 3%;
+            height: 3%; 
+            border-radius: 100%;
+        }
+        .project {
+            width: 100%;
+            height: 10%;
+            text-align: center;
+            font-size: 200%;
+            color: #d48a5c;
+            background-color: #0c232b;  
+        }
+        .container {
+            background-color: #1c232b;
+            width: 100%;
+            height: auto;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        #toggleButton {
+            background-color: white;
+            border: 3px solid #4CAF50;
+            color: #4CAF50;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: bold;
+            min-width: 80px;
+        }
+        
+        #toggleButton:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .dynamic-button {
+            background-color: white;
+            border: 3px solid #4CAF50;
+            color: #4CAF50;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: bold;
+            min-width: 80px;
+        }
+        
+        .dynamic-button:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .dynamic-button.active {
+            background-color: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+        }
+/*!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!*/
+        .container1 {
+            background-color: #1c232b;
+            width: 100%;
+            height: auto;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .button-container1 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        #toggleButton2 {
+            background-color: white;
+            border: 3px solid #ff8a4c;
+            color: #ff8a4c;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: bold;
+            min-width: 80px;
+        }
+        
+        #toggleButton2:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .dynamic-button2 {
+            background-color: white;
+            border: 3px solid #ff8a4c;
+            color: #ff8a4c;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: bold;
+            min-width: 80px;
+        }
+        
+        .dynamic-button2:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .dynamic-button2.active {
+            background-color: #ff8a4c;
+            color: white;
+            border-color: #ff8a4c;
+        }
+    </style>
+</head>
+<body>
+    <div class="back" onclick="window.location.href='html.html'"><h3><<<</h3></div>
+    <div class="container">
+        <div class="project"><b><i>Проект 1</i></b></div>
+        <div class="button-container">
+            <button id="toggleButton">этап 1</button>
+        </div>
+        <div><h2 id="status1">В процессе</h2></div>
+    </div>
+    <div class="container1">
+        <div class="project"><b><i>Проект 2</i></b></div> 
+        <div class="button-container1">
+            <button id="toggleButton2">этап #1</button>
+        </div>
+        <div><h2 id="status2">В процессе</h2></div>
+    </div>
+    
+    <script>
+    // Первый ряд кнопок
+        let state = 0;
+        const button1 = document.getElementById("toggleButton");
+        const container1 = document.querySelector('.container');
+        const buttonContainer1 = document.querySelector('.button-container');
+        const status1 = document.getElementById('status1');
+
+        function updateButtonStyle1() {
+            if (state === 1) {
+                button1.style.backgroundColor = "#4CAF50";
+                button1.style.color = "white";
+                button1.style.borderColor = "#4CAF50";
+            } else {
+                button1.style.backgroundColor = "white";
+                button1.style.color = "#4CAF50";
+                button1.style.borderColor = "#4CAF50";
+            }
+        }
+
+        function toggleValue1() {
+            state = state === 0 ? 1 : 0;
+            updateButtonStyle1();
+            checkAllButtons1();
+        }
+
+        function createInitialButtons1() {
+            for (let i = 0; i < 5; i++) {
+                const newButton = document.createElement('button');
+                newButton.className = 'dynamic-button';
+                newButton.textContent = 'этап ' + (i + 2);
+                
+                let buttonState = 0;
+                
+                newButton.addEventListener('click', function() {
+                    buttonState = buttonState === 0 ? 1 : 0;
+                    if (buttonState === 1) {
+                        this.style.backgroundColor = "#4CAF50";
+                        this.style.color = "white";
+                        this.style.borderColor = "#4CAF50";
+                    } else {
+                        this.style.backgroundColor = "white";
+                        this.style.color = "#4CAF50";
+                        this.style.borderColor = "#4CAF50";
+                    }
+                    checkAllButtons1();
+                });
+                
+                buttonContainer1.appendChild(newButton);
+            }
+        }
+
+        function checkAllButtons1() {
+            const buttons = buttonContainer1.querySelectorAll('.dynamic-button');
+            let allActive = true;
+            
+            buttons.forEach(button => {
+                if (button.style.backgroundColor !== 'rgb(76, 175, 80)') {
+                    allActive = false;
+                }
+            });
+            
+            if (allActive) {
+                status1.textContent = 'Готово!';
+                status1.style.color = '#4CAF50';
+            } else {
+                status1.textContent = 'В процессе';
+                status1.style.color = 'red';
+            }
+        }
+
+        button1.addEventListener("click", toggleValue1);
+        updateButtonStyle1();
+        createInitialButtons1();
+
+    // Второй ряд кнопок
+        let qwe = 0;
+        const button2 = document.getElementById("toggleButton2");
+        const container2 = document.querySelector('.container1');
+        const buttonContainer2 = document.querySelector('.button-container1');
+        const status2 = document.getElementById('status2');
+
+        function updateButtonStyle2() {
+            if (qwe === 1) {
+                button2.style.backgroundColor = "#ff8a4c";
+                button2.style.color = "white";
+                button2.style.borderColor = "#ff8a4c";
+            } else {
+                button2.style.backgroundColor = "white";
+                button2.style.color = "#ff8a4c";
+                button2.style.borderColor = "#ff8a4c";
+            }
+        }
+
+        function toggleValue2() {
+            qwe = qwe === 0 ? 1 : 0;
+            updateButtonStyle2();
+            checkAllButtons2();
+        }
+
+        function createInitialButtons2() {
+            for (let i = 0; i < 3; i++) {
+                const newButton = document.createElement('button');
+                newButton.className = 'dynamic-button2';
+                newButton.textContent = 'этап #' + (i + 2);
+                
+                let buttonState = 0;
+                
+                newButton.addEventListener('click', function() {
+                    buttonState = buttonState === 0 ? 1 : 0;
+                    if (buttonState === 1) {
+                        this.style.backgroundColor = "#ff8a4c";
+                        this.style.color = "white";
+                        this.style.borderColor = "#ff8a4c";
+                    } else {
+                        this.style.backgroundColor = "white";
+                        this.style.color = "#ff8a4c";
+                        this.style.borderColor = "#ff8a4c";
+                    }
+                    checkAllButtons2();
+                });
+                
+                buttonContainer2.appendChild(newButton);
+            }
+        }
+
+        function checkAllButtons2() {
+            const buttons = buttonContainer2.querySelectorAll('.dynamic-button2');
+            let allActive = true;
+            
+            buttons.forEach(button => {
+                if (button.style.backgroundColor !== 'rgb(255, 138, 76)') {
+                    allActive = false;
+                }
+            });
+            
+            if (allActive) {
+                status2.textContent = 'Готово!';
+                status2.style.color = '#4CAF50';
+            } 
+            else {
+                status2.textContent = 'В процессе';
+                status2.style.color = 'red';
+            }
+        }
+
+        button2.addEventListener("click", toggleValue2);
+        updateButtonStyle2();
+        createInitialButtons2();
+    </script>
+</body>
+</html>

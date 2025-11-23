@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сайт отчёта успеваемости работников</title>
+    <style>
+        body {
+            background-color: #0f1419;
+            color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            text-align: center;
+        }
+        .progres{
+        	position: fixed;
+        	bottom: 1%;
+        	border-radius: 10px;        /* все углы закруглены на 10 пикселей */
+        	margin-left: 5%;
+            width: 10%;
+            height: 10%;            
+            background-color: #0c232b;
+        	text-align: center;
+        	justify-content: center;
+			color: #d48a5c;
+			font-size: clamp(1rem, 2.5vw, 3rem);
+        }
+        .container {
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .black {
+            width: 10%;
+            height: 10%;
+            background-color: #1c232b;
+            color: white;
+            padding: 1%;
+            margin: 1%;
+            border-radius: 5%;
+            display: inline-block;
+            position: relative;
+            transition: all 2.4s ease;
+        }
+        .black:hover {
+            max-height: 100%; /* Высота при наведении */
+        }
+        .black-content {
+            padding: 5%;
+            display: none;
+            opacity: 0;
+            transition: all 2.5s ease;
+        }
+        .black:hover .black-content {
+            display: block;
+            opacity: 1;
+        }
+        .black img {
+            width: 100%;
+            height: auto;
+            margin-top: 10%;
+        }
+    </style>
+    <script>
+	</script>
+</head>
+<body>
+    <h1>Сайт отчёта успеваемости работников</h1>
+    <p style="text-align: center; color: #8899AB; font-size: 14px;">
+        Даная страниц поможет отследить успеваемость работника и поможе их замотивировать!
+    </p>
+    
+    <div class="container">
+        <div class="black" onclick="window.location.href='R1.html'">
+            <h3>Работник 1</h3>
+            <p>Фамилия Имя Отчество, должность</p>
+            <div class="black-content">
+                <p>Полное описание человека. Здесь может быть подробная информация о занимаймой должности успеваймосте или например фото.</p>
+                <img src="r1.jpg" alt="Описание фото">
+            </div>
+        </div>
+
+        <div class="black" onclick="window.location.href='R2.html'">
+            <h3>Работник 2</h3>
+            <p>Фамилия Имя Отчество, должность</p>
+            <div class="black-content">
+                <p>Полное описание человека. Здесь может быть подробная информация о занимаймой должности успеваймосте или например фото.</p>
+                <img src="r2.jpg" alt="Описание фото">
+            </div>
+        </div>
+
+        <div class="black" onclick="window.location.href='R3.html'">
+            <h3>Работник 3</h3>
+            <p>Фамилия Имя Отчество, должность</p>
+            <div class="black-content">
+                <p>Полное описание человека. Здесь может быть подробная информация о занимаймой должности успеваймосте или например фото.</p>
+                <img src="r3.jpg" alt="Описание фото">
+            </div>
+        </div>
+    </div>
+    <div class="progres" onclick="window.location.href='123.html'"><p>Прогрес</p></div>
+</body>
+</html>
